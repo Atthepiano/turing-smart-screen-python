@@ -1,0 +1,229 @@
+---
+# AM01S 副屏 (960x400) demo 主题
+#
+# 布局约定：所有元素用 ANCHOR=mt（middle-top）锚点
+# 这样 X 就是"框中心"，Y 是"框顶"。
+# 三列中心 X：CPU=160, GPU=480, RAM=800
+# 每列框宽 240，所以 X_topleft = 中心 - 120
+#
+# 垂直分区（高 400）：
+#   y=  10..40    标题
+#   y= 55..80     CPU / GPU / RAM 小 LABEL
+#   y= 90..170    大数字（80px 高）
+#   y=180..215    温度 / 详情
+#   y=240..265    NETWORK LABEL
+#   y=275..310    上行 / 下行
+#   y=350..385    日期时间
+
+author: "AM01S Dash"
+
+display:
+  DISPLAY_SIZE: AM01S
+  DISPLAY_ORIENTATION: landscape
+  DISPLAY_RGB_LED: 0, 0, 0
+
+static_text:
+  TITLE:
+    TEXT: "AM01S  ·  System Monitor"
+    X: 0
+    Y: 10
+    WIDTH: 960
+    HEIGHT: 30
+    FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+    FONT_SIZE: 22
+    FONT_COLOR: 0, 220, 255
+    BACKGROUND_COLOR: 0, 0, 0
+    ALIGN: center
+    ANCHOR: mt
+
+  LBL_CPU:
+    TEXT: "CPU"
+    X: 40
+    Y: 55
+    WIDTH: 240
+    HEIGHT: 26
+    FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+    FONT_SIZE: 20
+    FONT_COLOR: 180, 180, 180
+    BACKGROUND_COLOR: 0, 0, 0
+    ALIGN: center
+    ANCHOR: mt
+
+  LBL_GPU:
+    TEXT: "GPU"
+    X: 360
+    Y: 55
+    WIDTH: 240
+    HEIGHT: 26
+    FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+    FONT_SIZE: 20
+    FONT_COLOR: 180, 180, 180
+    BACKGROUND_COLOR: 0, 0, 0
+    ALIGN: center
+    ANCHOR: mt
+
+  LBL_MEM:
+    TEXT: "RAM"
+    X: 680
+    Y: 55
+    WIDTH: 240
+    HEIGHT: 26
+    FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+    FONT_SIZE: 20
+    FONT_COLOR: 180, 180, 180
+    BACKGROUND_COLOR: 0, 0, 0
+    ALIGN: center
+    ANCHOR: mt
+
+  LBL_NET:
+    TEXT: "NETWORK"
+    X: 0
+    Y: 240
+    WIDTH: 960
+    HEIGHT: 26
+    FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+    FONT_SIZE: 20
+    FONT_COLOR: 180, 180, 180
+    BACKGROUND_COLOR: 0, 0, 0
+    ALIGN: center
+    ANCHOR: mt
+
+STATS:
+  CPU:
+    PERCENTAGE:
+      INTERVAL: 1
+      TEXT:
+        SHOW: True
+        SHOW_UNIT: True
+        X: 40
+        Y: 90
+        WIDTH: 240
+        HEIGHT: 80
+        FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+        FONT_SIZE: 64
+        FONT_COLOR: 0, 255, 120
+        BACKGROUND_COLOR: 0, 0, 0
+        ALIGN: center
+        ANCHOR: mt
+    TEMPERATURE:
+      INTERVAL: 5
+      TEXT:
+        SHOW: True
+        SHOW_UNIT: True
+        X: 40
+        Y: 180
+        WIDTH: 240
+        HEIGHT: 36
+        FONT: jetbrains-mono/JetBrainsMono-Regular.ttf
+        FONT_SIZE: 26
+        FONT_COLOR: 255, 200, 50
+        BACKGROUND_COLOR: 0, 0, 0
+        ALIGN: center
+        ANCHOR: mt
+  GPU:
+    INTERVAL: 1
+    PERCENTAGE:
+      TEXT:
+        SHOW: True
+        SHOW_UNIT: True
+        X: 360
+        Y: 90
+        WIDTH: 240
+        HEIGHT: 80
+        FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+        FONT_SIZE: 64
+        FONT_COLOR: 0, 200, 255
+        BACKGROUND_COLOR: 0, 0, 0
+        ALIGN: center
+        ANCHOR: mt
+    TEMPERATURE:
+      TEXT:
+        SHOW: True
+        SHOW_UNIT: True
+        X: 360
+        Y: 180
+        WIDTH: 240
+        HEIGHT: 36
+        FONT: jetbrains-mono/JetBrainsMono-Regular.ttf
+        FONT_SIZE: 26
+        FONT_COLOR: 255, 200, 50
+        BACKGROUND_COLOR: 0, 0, 0
+        ALIGN: center
+        ANCHOR: mt
+  MEMORY:
+    INTERVAL: 5
+    VIRTUAL:
+      PERCENT_TEXT:
+        SHOW: True
+        SHOW_UNIT: True
+        X: 680
+        Y: 90
+        WIDTH: 240
+        HEIGHT: 80
+        FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+        FONT_SIZE: 64
+        FONT_COLOR: 255, 100, 200
+        BACKGROUND_COLOR: 0, 0, 0
+        ALIGN: center
+        ANCHOR: mt
+      USED:
+        TEXT:
+          SHOW: True
+          SHOW_UNIT: True
+          X: 680
+          Y: 180
+          WIDTH: 240
+          HEIGHT: 36
+          FONT: jetbrains-mono/JetBrainsMono-Regular.ttf
+          FONT_SIZE: 26
+          FONT_COLOR: 200, 200, 200
+          BACKGROUND_COLOR: 0, 0, 0
+          ALIGN: center
+          ANCHOR: mt
+  NET:
+    INTERVAL: 1
+    WLO:
+      UPLOAD:
+        TEXT:
+          SHOW: True
+          SHOW_UNIT: True
+          X: 80
+          Y: 275
+          WIDTH: 400
+          HEIGHT: 36
+          FONT: jetbrains-mono/JetBrainsMono-Regular.ttf
+          FONT_SIZE: 24
+          FONT_COLOR: 100, 255, 200
+          BACKGROUND_COLOR: 0, 0, 0
+          ALIGN: center
+          ANCHOR: mt
+      DOWNLOAD:
+        TEXT:
+          SHOW: True
+          SHOW_UNIT: True
+          X: 480
+          Y: 275
+          WIDTH: 400
+          HEIGHT: 36
+          FONT: jetbrains-mono/JetBrainsMono-Regular.ttf
+          FONT_SIZE: 24
+          FONT_COLOR: 255, 200, 100
+          BACKGROUND_COLOR: 0, 0, 0
+          ALIGN: center
+          ANCHOR: mt
+  DATE:
+    DAY:
+      INTERVAL: 60
+      TEXT:
+        SHOW: True
+        X: 0
+        Y: 350
+        WIDTH: 960
+        HEIGHT: 36
+        FONT: jetbrains-mono/JetBrainsMono-Regular.ttf
+        FONT_SIZE: 24
+        FONT_COLOR: 150, 150, 150
+        BACKGROUND_COLOR: 0, 0, 0
+        ALIGN: center
+        ANCHOR: mt
+        FORMAT: "%Y-%m-%d  %A  %H:%M:%S"
