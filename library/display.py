@@ -28,6 +28,7 @@ from library.lcd.lcd_comm_rev_d import LcdCommRevD
 from library.lcd.lcd_comm_weact_a import LcdCommWeActA
 from library.lcd.lcd_comm_weact_b import LcdCommWeActB
 from library.lcd.lcd_simulated import LcdSimulated
+# LcdAm01s 延迟到真正使用时再 import（避免编辑器/SIMU 模式也要求 am01_dash）
 from library.log import logger
 
 
@@ -78,6 +79,11 @@ def _get_theme_size() -> tuple[int, int]:
         return 480, 1920 # 9.2" displays are 1920x462 but using 1920x480 to be compatible with 8.8" themes
     elif config.THEME_DATA["display"].get("DISPLAY_SIZE", '') == '12.3"':
         return 720, 1920
+    elif config.THEME_DATA["display"].get("DISPLAY_SIZE", '') == 'AM01S':
+        # Ayaneo AM01S 内置副屏，原生 960x400 横屏
+        # 注意：_get_theme_size() 返回 (width, height) 但 turing 内部
+        # 把它当成竖屏 size，会在 landscape 模式下交换 -> 我们直接给 400, 960
+        return 400, 960
     else:
         logger.warning(
             f'Cannot find valid DISPLAY_SIZE property in selected theme {config.CONFIG_DATA["config"]["THEME"]}, defaulting to 3.5"')
@@ -112,6 +118,12 @@ class Display:
         elif config.CONFIG_DATA["display"]["REVISION"] == "SIMU":
             # Simulated display: always set width/height from theme
             self.lcd = LcdSimulated(display_width=width, display_height=height)
+        elif config.CONFIG_DATA["display"]["REVISION"] == "AM01S":
+            # Ayaneo AM01S 副屏：独占 ms912x /dev/dri/card0，960x400 横屏
+            # 延迟 import，避免编辑器 / SIMU 模式也强制要求 am01_dash + sudo
+            from library.lcd.lcd_am01s import LcdAm01s
+            self.lcd = LcdAm01s(display_width=width, display_height=height,
+                                update_queue=config.update_queue)
         else:
             logger.error("Unknown display revision '", config.CONFIG_DATA["display"]["REVISION"], "'")
 
